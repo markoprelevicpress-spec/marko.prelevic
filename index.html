@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marko Prelević — Journalist &amp; Editor</title>
+<meta name="description" content="Marko Prelević — managing editor of Nedeljnik, executive editor of Velike priče, columnist of Prelazzi (Mozzart Sport).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#eeeae1;
+    --paper-dot:#ddd7c8;
+    --ink:#1b1a17;
+    --ink-70:rgba(27,26,23,.7);
+    --ink-45:rgba(27,26,23,.45);
+    --rule:#c7c1b0;
+    --rule-strong:#1b1a17;
+    --red:#a5372a;
+    --navy:#233247;
+    --paper-raise:#f5f2ea;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(var(--paper-dot) .6px, transparent .6px);
+    background-size:6px 6px;
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--red); color:var(--paper);}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- top meta bar ---------- */
+  .topbar{
+    border-bottom:1.5px solid var(--rule-strong);
+    padding:14px 0 10px;
+  }
+  .topbar .wrap{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;}
+  .meta-left, .meta-right{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-70);
+  }
+  nav.rubrike{display:flex; gap:18px; flex-wrap:wrap;}
+  nav.rubrike a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--ink-70);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color .15s, border-color .15s;
+  }
+  nav.rubrike a:hover, nav.rubrike a:focus-visible{color:var(--red); border-color:var(--red);}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    padding:46px 0 30px;
+    border-bottom:4px solid var(--rule-strong);
+    position:relative;
+  }
+  .masthead .kicker{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin:0 0 10px;
+  }
+  h1.name{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:900;
+    font-size:clamp(52px, 11vw, 118px);
+    line-height:.88;
+    letter-spacing:-.01em;
+    margin:0;
+  }
+  .role-line{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    margin-top:18px;
+  }
+  .role-line .role{
+    font-family:'Fraunces', Georgia, serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:20px;
+    color:var(--ink-70);
+  }
+  .role-line .dash{color:var(--rule-strong);}
+  .role-line .place{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-70);
+  }
+
+  /* ---------- award stamp ---------- */
+  .stamp{
+    position:absolute;
+    right:28px;
+    top:44px;
+    width:118px;
+    height:118px;
+    border:2px solid var(--red);
+    border-radius:50%;
+    color:var(--red);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    transform:rotate(-9deg);
+    font-family:'JetBrains Mono', monospace;
+    text-transform:uppercase;
+    padding:10px;
+    opacity:.9;
+  }
+  .stamp::before, .stamp::after{
+    content:"";
+    position:absolute;
+    inset:6px;
+    border:1px solid var(--red);
+    border-radius:50%;
+  }
+  .stamp::after{inset:6px; border-style:dotted; opacity:.6;}
+  .stamp-text{font-size:9.5px; letter-spacing:.05em; line-height:1.5;}
+  .stamp-text b{display:block; font-size:11px; letter-spacing:.03em;}
+  @media (max-width:640px){
+    .stamp{position:static; transform:rotate(-6deg); margin-top:22px;}
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:56px 0;}
+  section + section{border-top:1px solid var(--rule);}
+  .section-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin:0 0 26px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-label::after{content:""; flex:1; height:1px; background:var(--rule);}
+
+  /* ---------- profil / lead ---------- */
+  .lead-grid{display:grid; grid-template-columns:1fr; gap:30px;}
+  .lead-text{
+    font-size:19px;
+    line-height:1.68;
+    max-width:66ch;
+  }
+  .lead-text::first-letter{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:700;
+    font-size:4.6em;
+    float:left;
+    line-height:.82;
+    padding:.03em .08em 0 0;
+    color:var(--red);
+  }
+
+  /* ---------- TOC / iskustvo ---------- */
+  .toc{list-style:none; margin:0; padding:0;}
+  .toc-item{
+    border-top:1px solid var(--rule);
+    padding:20px 0;
+  }
+  .toc-item:last-child{border-bottom:1px solid var(--rule);}
+  .toc-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+  }
+  .toc-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--red);
+    width:24px;
+    flex:0 0 auto;
+  }
+  .toc-title-org{flex:1 1 auto; min-width:0;}
+  .toc-title{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:600;
+    font-size:21px;
+    margin:0;
+  }
+  .toc-org{
+    font-style:italic;
+    color:var(--ink-70);
+    font-size:15px;
+  }
+  .toc-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.03em;
+    color:var(--ink-45);
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+  .toc-desc{
+    margin:10px 0 0 38px;
+    max-width:64ch;
+    color:var(--ink-70);
+    font-size:15.5px;
+  }
+
+  /* ---------- rubrike / veštine grid ---------- */
+  .rubrike-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+  }
+  .rubrika-box{
+    background:var(--paper-raise);
+    padding:22px 22px 24px;
+  }
+  .rubrika-box h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin:0 0 14px;
+  }
+  .rubrika-box ul{list-style:none; margin:0; padding:0;}
+  .rubrika-box li{
+    font-size:14.5px;
+    padding:5px 0;
+    border-top:1px dotted var(--rule);
+  }
+  .rubrika-box li:first-child{border-top:none;}
+
+  .lang-table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .lang-table td{padding:5px 0; border-top:1px dotted var(--rule);}
+  .lang-table tr:first-child td{border-top:none;}
+  .lang-table td:last-child{text-align:right; color:var(--ink-45); font-style:italic;}
+
+  /* ---------- kontakt ---------- */
+  .kontakt-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:40px;
+  }
+  @media (max-width:640px){.kontakt-grid{grid-template-columns:1fr;}}
+  .kontakt-lead{
+    font-family:'Fraunces', Georgia, serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:24px;
+    line-height:1.4;
+    max-width:26ch;
+  }
+  .kontakt-list{list-style:none; margin:20px 0 0; padding:0;}
+  .kontakt-list li{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13.5px;
+    padding:9px 0;
+    border-top:1px solid var(--rule);
+  }
+  .kontakt-list a{text-decoration:none; border-bottom:1px solid var(--rule-strong);}
+  .kontakt-list a:hover{color:var(--red); border-color:var(--red);}
+
+  /* ---------- impressum footer ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--paper);
+    padding:40px 0 30px;
+  }
+  footer .section-label{color:#e0a89b; }
+  footer .section-label::after{background:rgba(255,255,255,.18);}
+  .impressum{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:22px 30px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    line-height:1.8;
+    color:rgba(255,255,255,.72);
+  }
+  .impressum dt{color:rgba(255,255,255,.42); text-transform:uppercase; font-size:10.5px; letter-spacing:.08em;}
+  .impressum dd{margin:0 0 12px;}
+  footer .fineprint{
+    margin-top:34px;
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.15);
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color:rgba(255,255,255,.4);
+    letter-spacing:.03em;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="meta-left">Year XXI · Issue 01</div>
+    <nav class="rubrike">
+      <a href="#profil">Profile</a>
+      <a href="#iskustvo">Experience</a>
+      <a href="#rubrike">Departments</a>
+      <a href="#kontakt">Contact</a>
+    </nav>
+    <div class="meta-right">Belgrade, Serbia</div>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Journalism &amp; editing — since 2005</p>
+    <h1 class="name">Marko<br>Prelević</h1>
+    <div class="role-line">
+      <span class="role">Journalist &amp; Editor</span>
+      <span class="dash">—</span>
+      <span class="place">Nedeljnik · Velike priče · Mozzart Sport</span>
+    </div>
+    <div class="stamp" aria-hidden="true">
+      <div class="stamp-text"><b>Bogdan<br>Tirnanić</b>columnist<br>of the year · UNS<br>2016</div>
+    </div>
+  </div>
+</header>
+
+<section id="profil">
+  <div class="wrap">
+    <p class="section-label">Editor’s note</p>
+    <div class="lead-grid">
+      <p class="lead-text">Journalist and editor with over two decades of experience in Serbian media. Managing editor of <em>Nedeljnik</em> magazine and executive editor of the <em>Velike priče</em> portal. Author of the most popular sports column for <em>Mozzart Sport</em>. Background spans investigative journalism, long-form feature writing, newsroom management, and digital content production — from SEO and affiliate writing to social media management for the regional market.</p>
+    </div>
+  </div>
+</section>
+
+<section id="iskustvo">
+  <div class="wrap">
+    <p class="section-label">Contents — work experience</p>
+    <ol class="toc">
+      <li class="toc-item">
+        <div class="toc-head">
+          <span class="toc-num">01</span>
+          <div class="toc-title-org">
+            <p class="toc-title">Nedeljnik — Managing Editor</p>
+            <span class="toc-org">Belgrade</span>
+          </div>
+          <span class="toc-date">Dec. 2011 — present</span>
+        </div>
+        <p class="toc-desc">Editing the weekly magazine and leading the newsroom; regular authored column in every issue; investigative and research reporting from Serbia and the region. Recipient of the "Bogdan Tirnanić" Columnist of the Year award (UNS, 2016).</p>
+      </li>
+      <li class="toc-item">
+        <div class="toc-head">
+          <span class="toc-num">02</span>
+          <div class="toc-title-org">
+            <p class="toc-title">Velike priče — Executive Editor</p>
+            <span class="toc-org">Portal</span>
+          </div>
+          <span class="toc-date">present</span>
+        </div>
+        <p class="toc-desc">Editing long-form and essayistic content — culture, history, and sports; overseeing the portal's YouTube channel and digital strategy.</p>
+      </li>
+      <li class="toc-item">
+        <div class="toc-head">
+          <span class="toc-num">03</span>
+          <div class="toc-title-org">
+            <p class="toc-title">Mozzart Sport — Columnist, "Prelazzi"</p>
+            <span class="toc-org"></span>
+          </div>
+          <span class="toc-date">2013 — present</span>
+        </div>
+        <p class="toc-desc">Essayistic sports column with over 1,000 published pieces.</p>
+      </li>
+      <li class="toc-item">
+        <div class="toc-head">
+          <span class="toc-num">04</span>
+          <div class="toc-title-org">
+            <p class="toc-title">Press — Sunday Edition Editor</p>
+            <span class="toc-org">Daily newspaper</span>
+          </div>
+          <span class="toc-date">2010 — 2011</span>
+        </div>
+      </li>
+      <li class="toc-item">
+        <div class="toc-head">
+          <span class="toc-num">05</span>
+          <div class="toc-title-org">
+            <p class="toc-title">Večernje novosti — Journalist and Assistant Editor</p>
+            <span class="toc-org"></span>
+          </div>
+          <span class="toc-date">2005 — 2010</span>
+        </div>
+        <p class="toc-desc">Reported on economic, social, and political issues in Serbia and the Balkan region for what was then the highest-circulation Serbian daily; field reporting across the country and occasionally abroad.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="rubrike">
+  <div class="wrap">
+    <p class="section-label">Departments — skills</p>
+    <div class="rubrike-grid">
+      <div class="rubrika-box">
+        <h3>Editorial &amp; Content</h3>
+        <ul>
+          <li>Investigative journalism</li>
+          <li>Long-form feature writing</li>
+          <li>Sports &amp; culture columns</li>
+          <li>Editing &amp; copyediting</li>
+          <li>Headline writing</li>
+        </ul>
+      </div>
+      <div class="rubrika-box">
+        <h3>Digital Content &amp; SEO</h3>
+        <ul>
+          <li>SEO copywriting</li>
+          <li>Digital marketing</li>
+          <li>Affiliate content</li>
+          <li>Keyword optimization</li>
+          <li>GA4 analytics</li>
+        </ul>
+      </div>
+      <div class="rubrika-box">
+        <h3>AI Tools</h3>
+        <ul>
+          <li>AI-assisted writing &amp; editing (Claude, ChatGPT)</li>
+          <li>AI-assisted research &amp; fact-checking</li>
+          <li>AI image generation</li>
+        </ul>
+      </div>
+      <div class="rubrika-box">
+        <h3>Tools</h3>
+        <ul>
+          <li>WordPress</li>
+          <li>Canva</li>
+          <li>Adobe Creative Suite</li>
+          <li>MS Office</li>
+        </ul>
+      </div>
+      <div class="rubrika-box">
+        <h3>Social Media</h3>
+        <ul>
+          <li>Full social media management (Instagram, Facebook, LinkedIn)</li>
+          <li>YouTube channel management</li>
+          <li>Content planning</li>
+        </ul>
+      </div>
+      <div class="rubrika-box">
+        <h3>Languages</h3>
+        <table class="lang-table">
+          <tr><td>Serbian / Bosnian / Croatian</td><td>native</td></tr>
+          <tr><td>English</td><td>fluent (C2)</td></tr>
+          <tr><td>Italian</td><td>elementary</td></tr>
+          <tr><td>French</td><td>elementary</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <p class="section-label">Contact</p>
+    <div class="kontakt-grid">
+      <p class="kontakt-lead">For collaborations, assignments, or story pitches — reach out directly.</p>
+      <ul class="kontakt-list">
+        <li>Email — <a href="mailto:marko.prelevic.press@gmail.com">marko.prelevic.press@gmail.com</a></li>
+        <li>Phone — <a href="tel:+381648965755">+381 64 896 57 55</a></li>
+        <li>Based in — Belgrade, Serbia</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="section-label">Masthead</p>
+    <dl class="impressum">
+      <div>
+        <dt>Editor-in-Chief</dt>
+        <dd>Marko Prelević</dd>
+        <dt>Education</dt>
+        <dd>Faculty of Political Sciences, University of Belgrade — Journalism and Communication Studies, undergraduate coursework completed (2002–2005)<br>"Slobodan Škerović" High School, Podgorica (2002)</dd>
+      </div>
+      <div>
+        <dt>Professional Development</dt>
+        <dd>Leadership Academy for Development (LAD), Belgrade — 2018. Course mentored by Stanford professor Francis Fukuyama.</dd>
+        <dt>Award</dt>
+        <dd>"Bogdan Tirnanić" Award — Columnist of the Year (Nedeljnik), Association of Journalists of Serbia, 2016.</dd>
+      </div>
+      <div>
+        <dt>Editorial Contact</dt>
+        <dd>marko.prelevic.press@gmail.com<br>+381 64 896 57 55</dd>
+      </div>
+    </dl>
+    <p class="fineprint">© <span id="year"></span> Marko Prelević. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
